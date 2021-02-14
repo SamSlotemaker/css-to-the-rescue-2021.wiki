@@ -393,3 +393,42 @@ main>div>div>span:nth-of-type(1):before {
 
 ```
 
+### Toevoegen img's aan walls
+Afbeelding op de 6e span van eerste 9 divs (blauwe voorkant)
+ophalen 6e span van eerste 9e divs wanneer checkbox valid is: 
+```css
+input[type="checkbox"]:nth-of-type(3):valid~div>div:nth-of-type(-n+9)>span:nth-of-type(6) {
+    background-image: url('./images/eiffel.png');
+    background-size: calc(var(--size)*3);
+}
+```
+Afbeelding positie veranderen per blokje:
+```css
+input[type="checkbox"]:nth-of-type(3):valid~div>.one-2>span:nth-of-type(6) {
+    background-position: calc(var(--size)*-1) 0px;
+}
+```
+
+### Rotating logo (animation pause)
+Animatie staat standaard op heading, maar gepauseerd
+```css
+h1 {
+    transform-style: preserve-3d;
+    display: inline-block;
+    position: absolute;
+    top: 4em;
+    left: 2em;
+    cursor: pointer;
+    animation: testRotate2 3s linear infinite;
+    animation-play-state: paused;
+}
+```
+Op hover veranderd de playstate naar running, en zal dus weer pauzeren wanneer de muis er af gehaald wordt
+```cs 
+h1:hover {
+    animation-play-state: running;
+}
+```
+
+
+
