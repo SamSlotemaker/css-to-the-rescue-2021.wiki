@@ -8,39 +8,306 @@ De blokjes moeten een vierkant zijn met precies dezelfde kleuren als de kubus.
 
 ## Kubus tekenen doormiddel van Custom Properties
 
-
-```css
-
-```
 <details>
 <summary>Before</summary>
 Elk blokje had nu een transform nodig waardoor de regels lang on onoverzichtelijk waren
 
 ```css
  
+/* bovenste rij */
+main>div>div:nth-of-type(1) {
+    transform: rotateY(0deg) translateZ(calc(var(--size)*-1))
+}
+
+main>div>div:nth-of-type(2) {
+    transform: rotateY(0deg) translateZ(calc(var(--size)*-1)) translateX(var(--size))
+}
+
+main>div>div:nth-of-type(3) {
+    transform: rotateY(0deg) translateZ(calc(var(--size)*-1)) translateX(calc(var(--size)*2))
+}
+
+main>div>div:nth-of-type(4) {
+    /* niks, eerste blok 2e rij staat goed */
+    /* transform: rotateY(0deg) translate(0); */
+    transform: translate(0, 0);
+}
+
+main>div>div:nth-of-type(5) {
+    transform: rotateY(0deg) translateX(var(--size))
+}
+
+main>div>div:nth-of-type(6) {
+    transform: rotateY(0deg) translateX(calc(var(--size)*2))
+}
+
+main>div>div:nth-of-type(7) {
+    transform: rotateY(0deg) translateZ(calc(var(--size)))
+}
+
+main>div>div:nth-of-type(8) {
+    transform: rotateY(0deg) translateZ(calc(var(--size))) translateX(var(--size))
+}
+
+main>div>div:nth-of-type(9) {
+    transform: rotateY(0deg) translateZ(calc(var(--size))) translateX(calc(var(--size)*2))
+}
+
+/* middelste rij */
+main>div>div:nth-of-type(10) {
+    transform: translateY(var(--size)) translateZ(calc(var(--size)*-1))
+}
+
+main>div>div:nth-of-type(11) {
+    transform: translateX(var(--size)) translateY(var(--size)) translateZ(calc(var(--size)*-1))
+}
+
+main>div>div:nth-of-type(12) {
+    transform: translateX(calc(var(--size)*2)) translateY(var(--size)) translateZ(calc(var(--size)*-1))
+}
+
+main>div>div:nth-of-type(13) {
+    transform: translateY(var(--size))
+}
+
+main>div>div:nth-of-type(14) {
+    transform: translateX(var(--size)) translateY(var(--size))
+}
+
+main>div>div:nth-of-type(15) {
+    transform: translateX(calc(var(--size)*2)) translateY(var(--size))
+}
+
+main>div>div:nth-of-type(16) {
+    transform: translateZ(calc(var(--size))) translateY(var(--size))
+}
+
+main>div>div:nth-of-type(17) {
+    transform: translateZ(calc(var(--size))) translateX(var(--size)) translateY(var(--size))
+}
+
+main>div>div:nth-of-type(18) {
+    transform: translateZ(calc(var(--size))) translateX(calc(var(--size)*2)) translateY(var(--size))
+}
+
+/* onderste rij */
+main>div>div:nth-of-type(19) {
+    transform: translateY(calc(var(--size)*2)) translateZ(calc(var(--size)*-1))
+}
+
+main>div>div:nth-of-type(20) {
+    transform: translateY(calc(var(--size)*2)) translateX(var(--size)) translateZ(calc(var(--size)*-1))
+}
+
+main>div>div:nth-of-type(21) {
+    transform: translateY(calc(var(--size)*2)) translateX(calc(var(--size)*2)) translateZ(calc(var(--size)*-1))
+}
+
+main>div>div:nth-of-type(22) {
+    transform: translateY(calc(var(--size)*2))
+}
+
+main>div>div:nth-of-type(23) {
+    transform: translateY(calc(var(--size)*2)) translateX(var(--size))
+}
+
+main>div>div:nth-of-type(24) {
+    transform: translateY(calc(var(--size)*2)) translateX(calc(var(--size)*2))
+}
+
+main>div>div:nth-of-type(25) {
+    transform: translateY(calc(var(--size)*2)) translateZ(calc(var(--size)))
+}
+
+main>div>div:nth-of-type(26) {
+    transform: translateY(calc(var(--size)*2)) translateZ(calc(var(--size))) translateX(var(--size))
+}
+
+main>div>div:nth-of-type(27) {
+    transform: translateY(calc(var(--size)*2)) translateZ(calc(var(--size))) translateX(calc(var(--size)*2))
+}
 ```
 </details>
 
 
 
-### After
+<details>
+<summary>After</summary>
 Elk blokje heeft nu toegang tot 1 transform formule, waarbij ieder specifiek blokje enkel de nodige custom propertie waardes krijgt
+
 ```css
+
 main>div>div {
     transform: rotateX(var(--rotateX, 0)) rotateY(var(--rotateY, 0)) rotateZ(var(--rotateZ, 0)) translateX(calc(var(--x)*var(--size))) translateY(calc(var(--y)*var(--size))) translateZ(calc(var(--z)*var(--size)))
 }
+
+/* bovenste rij */
 .one-1 {
     --x: -1;
     --y: -1;
     --z: 1;
 }
-/*(...)*/
+
+.one-2 {
+    --x: 0;
+    --y: -1;
+    --z: 1;
+}
+
+.one-3 {
+    --x: 1;
+    --y: -1;
+    --z: 1;
+}
+
+.one-4 {
+    --x: -1;
+    --y: 0;
+    --z: 1;
+}
+
+.one-5 {
+    --x: 0;
+    --y: 0;
+    --z: 1;
+}
+
+.one-6 {
+    --x: 1;
+    --y: 0;
+    --z: 1;
+}
+
+.one-7 {
+    --x: -1;
+    --y: 1;
+    --z: 1;
+}
+
+.one-8 {
+    --x: 0;
+    --y: 1;
+    --z: 1;
+}
+
+.one-9 {
+    --x: 1;
+    --y: 1;
+    --z: 1;
+}
+
+/* middelste rij */
+.two-1 {
+    --x: -1;
+    --y: -1;
+    --z: 0;
+}
+
+.two-2 {
+    --x: 0;
+    --y: -1;
+    --z: 0;
+}
+
+.two-3 {
+    --x: 1;
+    --y: -1;
+    --z: 0;
+}
+
+.two-4 {
+    --x: -1;
+    --y: 0;
+    --z: 0;
+}
+
+.two-5 {
+    --x: 0;
+    --y: 0;
+    --z: 0;
+
+}
+
+.two-6 {
+    --x: 1;
+    --y: 0;
+    --z: 0;
+}
+
+.two-7 {
+    --x: -1;
+    --y: 1;
+    --z: 0;
+}
+
+.two-8 {
+    --x: 0;
+    --y: 1;
+    --z: 0;
+}
+
+.two-9 {
+    --x: 1;
+    --y: 1;
+    --z: 0;
+}
+
+/* onderste rij */
+.three-1 {
+    --x: -1;
+    --y: -1;
+    --z: -1;
+}
+
+.three-2 {
+    --x: 0;
+    --y: -1;
+    --z: -1;
+}
+
+.three-3 {
+    --x: 1;
+    --y: -1;
+    --z: -1;
+}
+
+.three-4 {
+    --x: -1;
+    --y: 0;
+    --z: -1;
+}
+
+.three-5 {
+    --x: 0;
+    --y: 0;
+    --z: -1;
+}
+
+.three-6 {
+    --x: 1;
+    --y: 0;
+    --z: -1;
+}
+
+.three-7 {
+    --x: -1;
+    --y: 1;
+    --z: -1;
+}
+
+.three-8 {
+    --x: 0;
+    --y: 1;
+    --z: -1;
+}
+
 .three-9 {
     --x: 1;
     --y: 1;
     --z: -1;
 }
 ```
+</details>
 
 ## Rotate d.m.v. custom properties
 <details>
@@ -86,4 +353,42 @@ main>div>div {
 ```
 </details>
 
-### After
+<details>
+<summary>After</summary>
+Enkel de custom properties hoeven te worden aangepast, wat bij het roteren een enorme hoeveelheid code scheelt. 
+
+```css
+   /* bovenste rij */
+    .one-1,
+    .one-2,
+    .one-3,
+    .one-4,
+    .one-5,
+    .one-6,
+    .one-7,
+    .one-8,
+    .one-9 {
+        --rotateZ: 90deg;
+    }
+}
+```
+</details>
+
+### toevoegen van border radius
+De border radius Kan niet op de gewone span elementen, omdat deze dan kleiner worden en de kubus hierdoor niet meer solide is. Daarom heeft ieder span element nu een before pseudoelement, dat even groot is als de span. De span heeft alle informatie, en de before krijgt enkel de border radius en de juiste kleur. 
+```css
+main>div>div>span::before {
+    content: "";
+    border-radius: calc(var(--size)/8);
+    width: 100%;
+    height: 100%;
+    background-color: red;
+    position: absolute;
+}
+
+main>div>div>span:nth-of-type(1):before {
+    background-color: var(--white);
+}
+
+```
+
