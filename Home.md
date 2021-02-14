@@ -1,9 +1,9 @@
-# Proces 
 Hier vind je het proces van CSS To the Rescue door de weken heen.
 
 ### Schetsen
 De schetsen die ik gemaakt heb om de kubus uit te denken kun je [hier](https://github.com/SamSlotemaker/css-to-the-rescue-2021/wiki/Schetsen) vinden
 
+# Proces
 De rubiks is een kubus van 3x3, waarbij iedere kant van de kubus een eigen kleur heeft.
 De blokjes moeten een vierkant zijn met precies dezelfde kleuren als de kubus.
 
