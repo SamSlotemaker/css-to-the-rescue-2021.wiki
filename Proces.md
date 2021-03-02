@@ -375,7 +375,7 @@ Enkel de custom properties hoeven te worden aangepast, wat bij het roteren een e
 ```
 </details>
 
-### toevoegen van border radius
+### Toevoegen van border radius
 De border radius Kan niet op de gewone span elementen, omdat deze dan kleiner worden en de kubus hierdoor niet meer solide is. Daarom heeft ieder span element nu een before pseudoelement, dat even groot is als de span. De span heeft alle informatie, en de before krijgt enkel de border radius en de juiste kleur. 
 ```css
 main>div>div>span::before {
@@ -430,7 +430,7 @@ h1:hover {
 }
 ```
 
-### rotating cubic gradient
+### Rotating cubic gradient
 Het roteren van een gradient, op een 'speciale' manier. Je kunt de background property niet animeren, en op deze manier, via een houdini api, kun je wel de waardes binnenin de gradient animeren. Omdat css niet perse snapt welke waarde een variabele heeft, moet je deze eerst 'aanmaken' doormiddel van @property. Css snapt dan dat er een hoek geanimeerd wordt. Hierdoor verandert nu steeds de beginhoek van de gradient waardoor je een draaiend effect krijgt.
 ```css
 input[type="checkbox"]:nth-of-type(4):valid~section>div>div:nth-of-type(n+16)>span:nth-of-type(3) {
@@ -481,7 +481,7 @@ input[type="checkbox"]:checked:focus+label {
 }
 ```
 
-### schaduw onder de kubus 
+### Schaduw onder de kubus 
 om een floating effect te creeeren heb ik een schaduw gemaakt onder de kubus, dit heb ik met een nieuw element gedaan omdat de 3d omgeving van de kubus een gewone schaduw niet zou trekken
 ```css 
 main>span {
