@@ -430,5 +430,38 @@ h1:hover {
 }
 ```
 
+### rotating cubic gradient
+Het roteren van een gradient, op een 'speciale' manier. Je kunt de background property niet animeren, en op deze manier, via een houdini api, kun je wel de waardes binnenin de gradient animeren. Omdat css niet perse snapt welke waarde een variabele heeft, moet je deze eerst 'aanmaken' doormiddel van @property. Css snapt dan dat er een hoek geanimeerd wordt. Hierdoor verandert nu steeds de beginhoek van de gradient waardoor je een draaiend effect krijgt.
+```css
+input[type="checkbox"]:nth-of-type(4):valid~section>div>div:nth-of-type(n+16)>span:nth-of-type(3) {
+    --aantalPunten: 30;
+    --kleur1: green;
+    --kleur2: rgb(1, 51, 1);
+    --hoek: calc(360deg/var(--aantalPunten));
+    background-image: repeating-conic-gradient(from var(--rotateDeg) at 50% 50%,
+            var(--kleur1) calc(var(--hoek)*1) calc(var(--hoek)*2),
+            var(--kleur2) calc(var(--hoek)*2) calc(var(--hoek)*3));
+    background-size: calc(var(--size)*3) calc(var(--size)*3);
+    animation: rotatingGradient 8s linear normal infinite;
+}
+
+/* turn with houdini @property */
+@property --rotateDeg {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0turn;
+}
+
+@keyframes rotatingGradient {
+    0% {
+        --rotateDeg: 0turn;
+    }
+
+    100% {
+        --rotateDeg: -1turn;
+    }
+}
+```
+
 
 
