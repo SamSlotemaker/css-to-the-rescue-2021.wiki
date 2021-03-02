@@ -463,5 +463,73 @@ input[type="checkbox"]:nth-of-type(4):valid~section>div>div:nth-of-type(n+16)>sp
 }
 ```
 
+### Gezicht toevoegen
+Gezicht toevoegen op de voorkant van de kubus, dus ook weer een 3d translate zodat het gezicht naar voren komt, x1.5 en een beetje
+```css
+transform: translateZ(calc((var(--size)*1.53)));
+```
+
+### Accessibility op input checkboxes 
+Toevoegen van borders zodat het ook toegankelijk is met toetsenbord
+```css
+ input[type="checkbox"]:focus+label {
+    border: var(--lightOrange) 3px solid;
+}
+
+input[type="checkbox"]:checked:focus+label {
+    border: white 3px solid;
+}
+```
+
+### schaduw onder de kubus 
+om een floating effect te creeeren heb ik een schaduw gemaakt onder de kubus, dit heb ik met een nieuw element gedaan omdat de 3d omgeving van de kubus een gewone schaduw niet zou trekken
+```css 
+main>span {
+    display: block;
+    width: calc(var(--size)*3);
+    position: absolute;
+    top: 75%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 10px;
+    box-shadow: 0 100px 60px 8px rgb(0 0 0);
+    animation: boxShadow 6s linear infinite;
+    transition: .3s ease-in-out;
+} 
+```
+
+### BOOOOOM animatie
+Om een boom animatie te creeeren heb ik verschillende 'explosie' wolkjes gemaakt, die de ontploffing moeten voorstellen
+ze beginnen verstopt, doormiddel van een clippath:
+```css
+ clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%);
+```
+En tijdens de animatie verschijnen ze:
+```css
+  clip-path: polygon(63% 4%, 66% 37%, 99% 39%, 80% 63%, 83% 87%, 49% 79%, 10% 86%, 32% 57%, 2% 35%, 35% 27%);
+```
+
+In de formule die de cubies positioneert heb ik een extra factor toegevoegd, die vermenigvuldigd met de explosie factor (standaard 1).
+```css
+    transform: rotateY(var(--rotateY, 0)) rotateX(var(--rotateX, 0)) rotateZ(var(--rotateZ, 0)) translateX(calc(var(--x)*var(--size)*var(--explode))) translateY(calc(var(--y)*var(--size)*var(--explode))) translateZ(calc(var(--z)*var(--size)*var(--explode)))
+```
+
+Wanneer de explosie plaatsvindt verandert de factor van 1 naar 10 om de cubies uit elkaar te laten spatten
+```css
+main>section>div>div {
+        --explode: 10;
+    }
+```
+
+De cubies die in het midden staan, worden vermenigvuldigd met 10*1, dus verplaatsen niet. Hierdoor geef ik deze een extra rotate zodat ze niet stilstaan.
+```css
+.one-5,
+.two-5,
+.three-5 {
+   --rotateZ: 90deg;
+   --rotateY: 90deg;
+   --rotateX: 90deg;
+    }
+```
 
 
